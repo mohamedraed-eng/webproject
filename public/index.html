@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ServiceHub — Task Management</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <div>
+                <h1>ServiceHub Task Management</h1>
+                <p class="subtitle">Track, submit, and resolve team tasks reliably</p>
+            </div>
+            <div class="role-switcher">
+                <label for="role-select">Active Role:</label>
+                <select id="role-select" aria-label="Select active user role">
+                    <option value="viewer">Viewer (Read + Create)</option>
+                    <option value="manager">Manager (Full Review &amp; Update)</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="container layout-grid">
+        <!-- Status Banner -->
+        <div id="live-banner" class="banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- J2: Create Task Form -->
+        <section class="card" aria-labelledby="create-heading">
+            <h2 id="create-heading">Create New Task</h2>
+            <form id="create-task-form" novalidate>
+                <div class="form-group">
+                    <label for="task-title">Title <span aria-hidden="true">*</span></label>
+                    <input id="task-title" name="title" type="text" required minlength="3" maxlength="100" placeholder="e.g., Audit login validation" />
+                </div>
+
+                <div class="form-group">
+                    <label for="task-desc">Description <span aria-hidden="true">*</span></label>
+                    <textarea id="task-desc" name="description" rows="3" required minlength="5" maxlength="500" placeholder="Describe the work item and acceptance criteria"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-category">Category</label>
+                        <select id="task-category" name="category">
+                            <option value="Planning">Planning</option>
+                            <option value="Bug">Bug</option>
+                            <option value="Feature">Feature</option>
+                            <option value="QA">QA</option>
+                            <option value="Operations">Operations</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority" name="priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-assignee">Assignee <span aria-hidden="true">*</span></label>
+                        <input id="task-assignee" name="assignee" type="text" required minlength="2" maxlength="60" placeholder="Team member name" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-due">Due Date <span aria-hidden="true">*</span></label>
+                        <input id="task-due" name="dueDate" type="date" required />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit Task</button>
+            </form>
+        </section>
+
+        <!-- J1: Browse / Filter & J3: Update -->
+        <section class="card" aria-labelledby="board-heading">
+            <div class="board-header">
+                <h2 id="board-heading">Task Directory</h2>
+                <span id="task-summary" class="summary-pill">0 tasks</span>
+            </div>
+
+            <form id="filter-form" class="filter-bar" aria-label="Filter tasks">
+                <div class="form-group">
+                    <label for="search-input">Search</label>
+                    <input id="search-input" type="search" placeholder="Title, ID, assignee..." />
+                </div>
+                <div class="form-group">
+                    <label for="filter-status">Status</label>
+                    <select id="filter-status">
+                        <option value="">All</option>
+                        <option value="Open">Open</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Done">Done</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filter-priority">Priority</label>
+                    <select id="filter-priority">
+                        <option value="">All</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+            </form>
+
+            <div id="task-list" class="task-list" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>CSE362c / CSE5531 Fall 2026 — ServiceHub Task Management</small>
+        </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

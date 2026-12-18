@@ -1,0 +1,14 @@
+﻿{
+  "name": "servicehub-task-management",
+  "version": "1.0.0",
+  "description": "ServiceHub Task Management web application for CSE362c / CSE5531",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node data/seed.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
